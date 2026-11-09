@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif;}
+        body{background:#161b22;color:#c9d1d9;text-align:center;padding-top:80px;}
+        h1{color:#58a6ff;margin-bottom:16px;}
+        .box{max-width:480px;margin:30px auto;padding:24px;border:1px solid #30363d;border-radius:12px;}
+        input{width:70%;padding:10px;border-radius:6px;border:1px solid #30363d;background:#0d1117;color:#fff;margin-right:6px;}
+        button{padding:10px 16px;background:#238636;color:white;border:none;border-radius:6px;cursor:pointer;}
+        button:hover{background:#2ea043;}
+    </style>
+</head>
+<body>
+    <h1>欢迎来到我的主页</h1>
+    <p>GitHub Pages 静态网站 | 用来放我的笔记、英语错题</p>
+    <div class="box">
+        <input id="askText" placeholder="在这里输入问题问豆包">
+        <button onclick="goDoubao()">前往提问</button>
+    </div>
+    <script>
+        function goDoubao(){
+            let content = document.getElementById("askText").value.trim();
+            if(!content) return alert("先写问题！");
+            window.open(`https://www.doubao.com/chat?q=${encodeURIComponent(content)}`)
+        }
+    </script>
+</body>
+</html>
